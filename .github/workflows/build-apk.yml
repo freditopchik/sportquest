@@ -30,6 +30,15 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Generate Android project files
+        run: |
+          mkdir -p /tmp/sq_backup
+          cp lib/main.dart /tmp/sq_backup/main.dart
+          cp pubspec.yaml /tmp/sq_backup/pubspec.yaml
+          flutter create --platforms=android .
+          cp /tmp/sq_backup/main.dart lib/main.dart
+          cp /tmp/sq_backup/pubspec.yaml pubspec.yaml
+
       - name: Build release APK
         run: flutter build apk --release
 
